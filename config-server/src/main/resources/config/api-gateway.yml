@@ -1,0 +1,102 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # MS-LIBROS
+            - id: ms-libros
+              uri: lb://ms-libros
+              predicates:
+                - Path=/api/v1/libros/**
+              filters:
+                - PreserveHostHeader
+                - RewritePath=/api/v1/libros/v3/api-docs, /v3/api-docs
+
+            - id: ms-autores
+              uri: lb://ms-libros
+              predicates:
+                - Path=/api/v1/autores/**
+              filters:
+                - PreserveHostHeader
+
+            - id: ms-categorias
+              uri: lb://ms-libros
+              predicates:
+                - Path=/api/v1/categorias/**
+              filters:
+                - PreserveHostHeader
+
+            # MS-PRESTAMOS
+            - id: ms-prestamos
+              uri: lb://ms-prestamos
+              predicates:
+                - Path=/api/v1/prestamos/**
+              filters:
+                - PreserveHostHeader
+                - RewritePath=/api/v1/prestamos/v3/api-docs, /v3/api-docs
+
+            - id: ms-detalle-prestamos
+              uri: lb://ms-prestamos
+              predicates:
+                - Path=/api/v1/detalle-prestamos/**
+              filters:
+                - PreserveHostHeader
+
+            - id: ms-devoluciones
+              uri: lb://ms-prestamos
+              predicates:
+                - Path=/api/v1/devoluciones/**
+              filters:
+                - PreserveHostHeader
+
+            # MS-RESERVAS
+            - id: ms-reservas
+              uri: lb://ms-reservas
+              predicates:
+                - Path=/api/v1/reservas/**
+              filters:
+                - PreserveHostHeader
+                - RewritePath=/api/v1/reservas/v3/api-docs, /v3/api-docs
+
+            - id: ms-historial-reservas
+              uri: lb://ms-reservas
+              predicates:
+                - Path=/api/v1/historial-reservas/**
+              filters:
+                - PreserveHostHeader
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.http.server.reactive: DEBUG
+    org.springframework.web.reactive: DEBUG
+    reactor.netty: DEBUG
+
+server:
+  port: 8222
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Libros API
+        url: /api/v1/libros/v3/api-docs
+      - name: Prestamos API
+        url: /api/v1/prestamos/v3/api-docs
+      - name: Reservas API
+        url: /api/v1/reservas/v3/api-docs
