@@ -4,67 +4,32 @@ spring:
       server:
         webflux:
           routes:
-            # MS-LIBROS
-            - id: ms-libros
-              uri: lb://ms-libros
-              predicates:
-                - Path=/api/v1/libros/**
-              filters:
-                - PreserveHostHeader
-                - RewritePath=/api/v1/libros/v3/api-docs, /v3/api-docs
-
-            - id: ms-autores
-              uri: lb://ms-libros
-              predicates:
-                - Path=/api/v1/autores/**
-              filters:
-                - PreserveHostHeader
-
-            - id: ms-categorias
-              uri: lb://ms-libros
+            # MS-CATEGORIA
+            - id: ms-categoria
+              uri: lb://ms-categoria
               predicates:
                 - Path=/api/v1/categorias/**
               filters:
                 - PreserveHostHeader
+                - RewritePath=/api/v1/categorias/v3/api-docs, /v3/api-docs
 
-            # MS-PRESTAMOS
-            - id: ms-prestamos
-              uri: lb://ms-prestamos
+            # MS-HABITACIONES
+            - id: ms-habitacione
+              uri: lb://ms-habitacion
               predicates:
-                - Path=/api/v1/prestamos/**
+                - Path=/api/v1/habitaciones/**
               filters:
                 - PreserveHostHeader
-                - RewritePath=/api/v1/prestamos/v3/api-docs, /v3/api-docs
+                - RewritePath=/api/v1/habitaciones/v3/api-docs, /v3/api-docs
 
-            - id: ms-detalle-prestamos
-              uri: lb://ms-prestamos
+            # MS-HOTEL
+            - id: ms-hotel
+              uri: lb://ms-hotel
               predicates:
-                - Path=/api/v1/detalles-prestamo/**
+                - Path=/api/v1/hoteles/**
               filters:
                 - PreserveHostHeader
-
-            - id: ms-devoluciones
-              uri: lb://ms-prestamos
-              predicates:
-                - Path=/api/v1/devoluciones/**
-              filters:
-                - PreserveHostHeader
-
-            # MS-RESERVAS
-            - id: ms-reservas
-              uri: lb://ms-reservas
-              predicates:
-                - Path=/api/v1/reservas/**
-              filters:
-                - PreserveHostHeader
-                - RewritePath=/api/v1/reservas/v3/api-docs, /v3/api-docs
-
-            - id: ms-historial-reservas
-              uri: lb://ms-reservas
-              predicates:
-                - Path=/api/v1/historial-reservas/**
-              filters:
-                - PreserveHostHeader
+                - RewritePath=/api/v1/hoteles/v3/api-docs, /v3/api-docs
 
 eureka:
   client:
@@ -80,7 +45,7 @@ logging:
     reactor.netty: DEBUG
 
 server:
-  port: 8222
+  port: 8221
 
 management:
   endpoints:
@@ -94,9 +59,9 @@ management:
 springdoc:
   swagger-ui:
     urls:
-      - name: Libros API
-        url: /api/v1/libros/v3/api-docs
-      - name: Prestamos API
-        url: /api/v1/prestamos/v3/api-docs
-      - name: Reservas API
-        url: /api/v1/reservas/v3/api-docs
+      - name: Categorias API
+        url: /api/v1/categorias/v3/api-docs
+      - name: Habitaciones API
+        url: /api/v1/habitaciones/v3/api-docs
+      - name: Hoteles API
+        url: /api/v1/hoteles/v3/api-docs

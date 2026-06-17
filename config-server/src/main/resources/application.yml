@@ -10,7 +10,7 @@ spring:
           search-locations: classpath:/config
 
 server:
-  port: 8888
+  port: 8887
 
 management:
   endpoints:

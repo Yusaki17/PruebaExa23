@@ -13,9 +13,10 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
-        <module>ms-libros</module>
-        <module>ms-prestamos</module>
-        <module>ms-reservas</module>
+        <module>auth-microservice</module>
+        <module>ms-categoria</module>
+        <module>ms-habitacion</module>
+        <module>ms-hotel</module>
     </modules>
     <properties>
         <spring-cloud.version>2025.1.1</spring-cloud.version>
