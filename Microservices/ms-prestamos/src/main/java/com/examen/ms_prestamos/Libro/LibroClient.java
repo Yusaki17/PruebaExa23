@@ -4,7 +4,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "ms-libros", path = "/api/libros")
+@FeignClient(name = "ms-libros", path = "/api/v1/libros")
 public interface LibroClient {
 
     @GetMapping("/{id}")

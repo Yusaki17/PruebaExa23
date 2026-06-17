@@ -39,7 +39,7 @@ spring:
             - id: ms-detalle-prestamos
               uri: lb://ms-prestamos
               predicates:
-                - Path=/api/v1/detalle-prestamos/**
+                - Path=/api/v1/detalles-prestamo/**
               filters:
                 - PreserveHostHeader
 

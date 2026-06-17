@@ -1,6 +1,7 @@
 package com.examen.ms_prestamos.Detalle_Prestamo;
 
 import com.examen.ms_prestamos.Prestamo.Prestamo;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -16,6 +17,7 @@ public class Detalle_Prestamo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_detalle")
+    @JsonBackReference
     private Long idDetalle;
 
     @ManyToOne(fetch = FetchType.LAZY)

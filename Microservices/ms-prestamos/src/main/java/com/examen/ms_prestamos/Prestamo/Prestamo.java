@@ -1,9 +1,9 @@
 package com.examen.ms_prestamos.Prestamo;
 
 import com.examen.ms_prestamos.Detalle_Prestamo.Detalle_Prestamo;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,5 +36,6 @@ public class Prestamo {
 
     @OneToMany(mappedBy = "prestamo", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
+    @JsonManagedReference
     private List<Detalle_Prestamo> detalles = new ArrayList<>();
 }
